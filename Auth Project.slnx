@@ -1,3 +1,7 @@
 <Solution>
-  <Project Path="Auth Project/Auth Project.csproj" />
+  <Project Path="Auth.Common/Auth.Common.csproj" />
+  <Project Path="Auth.Utilities/Auth.Utilities.csproj" />
+  <Project Path="Auth.Repository/Auth.Repository.csproj" />
+  <Project Path="Auth.Business/Auth.Business.csproj" />
+  <Project Path="Auth.Api/Auth.Api.csproj" />
 </Solution>
