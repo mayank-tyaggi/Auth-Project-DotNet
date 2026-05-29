@@ -4,4 +4,5 @@
   <Project Path="Auth.Repository/Auth.Repository.csproj" />
   <Project Path="Auth.Business/Auth.Business.csproj" />
   <Project Path="Auth.Api/Auth.Api.csproj" />
+  <Project Path="Auth.Tests/Auth.Tests.csproj" />
 </Solution>
