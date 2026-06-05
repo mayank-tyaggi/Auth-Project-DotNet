@@ -134,9 +134,24 @@ public static class Startup
 
     public static WebApplication Configure(WebApplication app)
     {
-        if (app.Environment.IsDevelopment())
+        // Swagger is enabled in all environments (dev + production).
+        // In production the base URL is read from "Swagger:BaseUrl" in appsettings
+        // so the "Try it out" feature hits the correct host (e.g. Azure App Service).
+        app.UseSwagger(options =>
         {
-            app.UseSwagger();
+            var baseUrl = app.Configuration["Swagger:BaseUrl"];
+            if (!string.IsNullOrWhiteSpace(baseUrl))
+            {
+                options.PreSerializeFilters.Add((swaggerDoc, _) =>
+                {
+                    swaggerDoc.Servers =
+                    [
+                        new OpenApiServer { Url = baseUrl }
+                    ];
+                });
+            }
+        });
+
             app.UseSwaggerUI(options =>
             {
                 options.SwaggerEndpoint("/swagger/v1/swagger.json", "Auth API v1");
