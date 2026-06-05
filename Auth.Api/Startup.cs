@@ -155,9 +155,8 @@ public static class Startup
             app.UseSwaggerUI(options =>
             {
                 options.SwaggerEndpoint("/swagger/v1/swagger.json", "Auth API v1");
-                options.RoutePrefix = string.Empty;
+            options.RoutePrefix = string.Empty; // Swagger UI served at "/"
             });
-        }
 
         // Middleware order:
         // 1. exception handler (catches everything below)
